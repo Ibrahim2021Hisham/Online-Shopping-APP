@@ -15,3 +15,18 @@ datasources:
         type: prometheus
         url: http://prometheus-server.monitoring.svc.cluster.local
         isDefault: true
+
+readinessProbe:
+  httpGet:
+    path: /api/health
+    port: 3000
+  initialDelaySeconds: 30
+  timeoutSeconds: 10
+  failureThreshold: 10
+livenessProbe:
+  httpGet:
+    path: /api/health
+    port: 3000
+  initialDelaySeconds: 90
+  timeoutSeconds: 10
+  failureThreshold: 10
