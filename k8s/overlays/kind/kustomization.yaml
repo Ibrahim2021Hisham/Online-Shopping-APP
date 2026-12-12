@@ -4,6 +4,7 @@ namespace: boutique
 
 resources:
   - namespace.yaml
+  - hpa.yaml
   - https://raw.githubusercontent.com/GoogleCloudPlatform/microservices-demo/v0.10.2/release/kubernetes-manifests.yaml
 
 patches:
@@ -25,4 +26,5 @@ patches:
       kind: Deployment
       metadata:
         name: loadgenerator
+
 
