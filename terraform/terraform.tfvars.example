@@ -1,0 +1,2 @@
+# Copy to terraform.tfvars and edit
+my_ip_cidr = "0.0.0.0/32" # REPLACE with your real IP, e.g. "41.40.1.2/32"

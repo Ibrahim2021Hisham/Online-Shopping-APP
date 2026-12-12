@@ -1,0 +1,12 @@
+provider:
+  name: aws
+sources:
+  - service
+  - gateway-httproute
+domainFilters:
+  - yourdomain.com
+policy: sync
+txtOwnerId: boutique-cluster
+serviceAccount:
+  create: true
+  name: external-dns

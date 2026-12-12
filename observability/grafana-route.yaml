@@ -1,0 +1,26 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: grafana-route
+  namespace: monitoring
+spec:
+  hostnames: ["grafana.yourdomain.com"]
+  parentRefs:
+    - name: boutique-gateway
+      namespace: default
+      sectionName: https
+  rules:
+    - backendRefs:
+        - name: kps-grafana # check: kubectl get svc -n monitoring
+          port: 80
+---
+apiVersion: gateway.k8s.aws/v1beta1
+kind: TargetGroupConfiguration
+metadata:
+  name: grafana-tg
+  namespace: monitoring
+spec:
+  targetReference:
+    name: kps-grafana
+  defaultConfiguration:
+    targetType: ip

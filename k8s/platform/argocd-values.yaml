@@ -1,0 +1,25 @@
+# Minimal overrides. Check key names with:
+#   helm show values argo/argo-cd --version <ver>
+global:
+  domain: argocd.yourdomain.com
+
+configs:
+  params:
+    server.insecure: true # TLS is terminated at the ALB
+  cm:
+    kustomize.buildOptions: "--enable-helm"
+
+server:
+  httproute:
+    enabled: true
+    parentRefs:
+      - name: boutique-gateway
+        namespace: default
+        sectionName: https
+    hostnames:
+      - argocd.yourdomain.com
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /

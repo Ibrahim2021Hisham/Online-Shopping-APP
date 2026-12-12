@@ -1,0 +1,29 @@
+# The application itself comes from Google's open-source Online Boutique
+# (Apache 2.0). Everything AROUND it in this repo is yours.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: boutique
+
+resources:
+  - namespace.yaml
+  - https://raw.githubusercontent.com/GoogleCloudPlatform/microservices-demo/v0.10.2/release/kubernetes-manifests.yaml
+  - httproute.yaml
+  - targetgroup.yaml
+
+# The upstream manifest ships a public LoadBalancer Service; we use the Gateway instead.
+patches:
+  - target:
+      kind: Service
+      name: frontend-external
+    patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: frontend-external
+
+# Later, point images at YOUR registry (GHCR) like this:
+# images:
+#   - name: us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend
+#     newName: ghcr.io/<you>/boutique/frontend
+#     newTag: sha-abc1234

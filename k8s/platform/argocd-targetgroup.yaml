@@ -1,0 +1,10 @@
+apiVersion: gateway.k8s.aws/v1beta1
+kind: TargetGroupConfiguration
+metadata:
+  name: argocd-tg
+  namespace: argocd
+spec:
+  targetReference:
+    name: argo-cd-argocd-server
+  defaultConfiguration:
+    targetType: ip
