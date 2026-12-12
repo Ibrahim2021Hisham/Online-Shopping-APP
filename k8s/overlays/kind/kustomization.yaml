@@ -28,3 +28,19 @@ patches:
         name: loadgenerator
 
 
+  - path: probes-patch.yaml
+    target:
+      kind: Deployment
+      name: adservice
+  - path: probes-patch.yaml
+    target:
+      kind: Deployment
+      name: cartservice
+  - path: probes-patch.yaml
+    target:
+      kind: Deployment
+      name: emailservice
+  - path: probes-patch.yaml
+    target:
+      kind: Deployment
+      name: recommendationservice
