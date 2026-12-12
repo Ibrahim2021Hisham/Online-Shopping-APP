@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Ibrahim2021Hisham/boutique-platform.git
+    repoURL: https://github.com/Ibrahim2021Hisham/Online-Shopping-APP.git
     targetRevision: main
     path: k8s/overlays/kind
   destination:
@@ -18,3 +18,5 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+
+
