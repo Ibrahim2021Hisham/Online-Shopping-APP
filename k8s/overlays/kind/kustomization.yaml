@@ -44,3 +44,11 @@ patches:
     target:
       kind: Deployment
       name: recommendationservice
+  - path: probes-patch.yaml
+    target:
+      kind: Deployment
+      name: currencyservice
+  - path: probes-patch.yaml
+    target:
+      kind: Deployment
+      name: paymentservice
