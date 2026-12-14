@@ -1,0 +1,25 @@
+name: validate-manifests
+
+on:
+  push:
+    branches: [main]
+    paths: ["k8s/**", "argocd/**", "observability/**"]
+  pull_request:
+    paths: ["k8s/**", "argocd/**", "observability/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build kind overlay
+        run: kubectl kustomize k8s/overlays/kind > rendered.yaml
+
+      - name: Install kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: Validate manifests
+        run: kubeconform -strict -ignore-missing-schemas -summary rendered.yaml
