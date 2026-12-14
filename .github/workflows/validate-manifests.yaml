@@ -1,11 +1,19 @@
 name: validate-manifests
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: ["k8s/**", "argocd/**", "observability/**"]
+    paths:
+      - "k8s/**"
+      - "argocd/**"
+      - "observability/**"
+      - ".github/workflows/validate-manifests.yaml"
   pull_request:
-    paths: ["k8s/**", "argocd/**", "observability/**"]
+    paths:
+      - "k8s/**"
+      - "argocd/**"
+      - "observability/**"
 
 jobs:
   validate:
